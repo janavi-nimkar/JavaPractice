@@ -1,0 +1,18 @@
+package TestNG;
+import org.testng.ISuiteListener;
+import org.testng.ISuite;
+
+
+    public class IsuiteListener1 implements ISuiteListener {
+        @Override
+        public void onStart(ISuite suite) {
+            System.out.println("Suite started: " + suite.getName());
+        }
+
+        @Override
+        public void onFinish(ISuite suite) {
+            System.out.println("Suite finished: " + suite.getName());
+        }
+    }
+
+

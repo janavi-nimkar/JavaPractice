@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<suite="Test Suite" parallel="2" thead="1">
+<Test="Testname"
+ <class

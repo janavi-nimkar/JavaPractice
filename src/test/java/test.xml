@@ -1,0 +1,9 @@
+<suite name="Suite">
+    <test name="Test">
+        <parameter name="username" value="Janavi"/>
+        <parameter name="password" value="Test@123"/>
+        <classes>
+            <class name="ParameterTest" />
+        </classes>
+    </test>
+</suite>
