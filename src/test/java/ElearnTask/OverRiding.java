@@ -11,9 +11,10 @@ public class OverRiding {
         System.out.println("Age is: "+age);
     }
 
-    public void print(String name){
+    public String print(String name){
         this.name=name;
         System.out.println("Name is: "+name);
+        return name;
     }
 
     public static void main(String[] args) {
