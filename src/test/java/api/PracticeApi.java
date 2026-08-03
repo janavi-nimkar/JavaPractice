@@ -3,9 +3,14 @@ package api;
 //import annotation.Test;
 //import annotation.Test;
 //import jdk.jfr.ContentType;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+import io.restassured.specification.ResponseSpecification;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.CoreMatchers.equalTo;
@@ -34,22 +39,45 @@ public class PracticeApi {
     }
 
     @Test
+//    @Disabled("Skipping external network test - requires proxy or mock")
     public void getDetails(){
 
-        var response=
-                given()
-                .contentType(ContentType.JSON)
-                .queryParam("id",50)
+
+
+        RequestSpecification requestSpec = new RequestSpecBuilder()
+                .setBaseUri("https://reqres.in")
+                .setContentType(ContentType.JSON)
+                .build();
+
+        ResponseSpecification responseSpec = new ResponseSpecBuilder()
+                .expectStatusCode(200)
+                .expectContentType(ContentType.JSON)
+                .build();
+
+        given()
+                .spec(requestSpec)
                 .when()
-                .get("https://petstore.swagger.io/v2/pet")
+                .get("/api/users/2")
                 .then()
-                .statusCode(405)
-                .statusLine("HTTP/1.1 405 Method Not Allowed");
+                .spec(responseSpec);
+
+        System.out.println("Get request executed successfully.");
+        System.out.println("Response: " + responseSpec.toString());
+
+//        var response=
+//                given()
+//                .contentType(ContentType.JSON)
+//                .queryParam("id",50)
+//                .when()
+//                .get("https://petstore.swagger.io/v2/pet")
+//                .then()
+//                .statusCode(405)
+//                .statusLine("HTTP/1.1 405 Method Not Allowed");
 
 
-              String prettyResponse =  response.log().body()
-                .extract().asPrettyString();
-        System.out.println(prettyResponse);
+//              String prettyResponse =  response.log().body()
+//                .extract().asPrettyString();
+//        System.out.println(prettyResponse);
 
     }
     @Test

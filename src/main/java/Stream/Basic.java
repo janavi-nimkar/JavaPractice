@@ -23,6 +23,10 @@ public class Basic {
                         .collect(toList());
         out.println(stream1);
 
+        List <Integer> listJan=Arrays.asList(11,22,33,44,55,66);
+        List <Integer> janu= listJan.stream().filter(n->n>10).map(n->n*n).collect(toList());
+        System.out.println(janu);
+
 
 //        List<String > name=Arrays.asList("Janavi","Manu","Aaaanu");
 //        String up = name.stream()
@@ -136,13 +140,13 @@ public class Basic {
 //                .count()==1;
 //        System.out.println(dupl1);
 
-        List<Integer> list1 = Arrays.asList(1, 2, 3, 4, 5);
-        int k=4;
-        Optional<Integer> kth=list1.stream()
-                .sorted()
-                .skip(k-1)
-                .findFirst();
-        System.out.println((kth.isPresent() ? kth.get() :"NA"));
+//        List<Integer> list1 = Arrays.asList(1, 2, 3, 4, 5);
+//        int k=4;
+//        Optional<Integer> kth=list1.stream()
+//                .sorted()
+//                .skip(k-1)
+//                .findFirst();
+//        System.out.println((kth.isPresent() ? kth.get() :"NA"));
 
     }
 }

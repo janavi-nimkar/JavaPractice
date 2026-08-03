@@ -52,7 +52,7 @@ public class RestApiDemo1 {
 
         String response = given()
                 .contentType(ContentType.JSON)
-                .queryParam("id", 1)
+                .pathParam("id", 1)
                 .when()
                 .get("https://petstore.swagger.io/v2/pet/{id}")
                 .then()
