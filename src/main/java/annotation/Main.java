@@ -3,6 +3,7 @@ package annotation;
 
 import java.lang.reflect.Method;
 
+@REv(name = "Janavi")
 public class Main {
     public static void main(String[] args) {
         Class<TryCust> Clazz = TryCust.class;

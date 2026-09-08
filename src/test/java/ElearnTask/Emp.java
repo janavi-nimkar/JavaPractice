@@ -26,5 +26,9 @@ public class Emp {
         emp.setCompany("Epam");
         emp.display();
 
+        emp = new Emp(102, "John");
+        emp.setCompany("Google");
+        emp.display();
+
     }
 }
